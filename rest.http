@@ -1,0 +1,136 @@
+### API health check
+GET http://localhost:3000/api
+
+### Get all products
+GET http://localhost:3000/api/products
+
+### Add a product
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 800,
+  "stockQuantity": 10,
+  "category": "Electronics"
+}
+
+### Get product by ID
+GET http://localhost:3000/api/products/REPLACE_WITH_PRODUCT_ID
+
+### Update product
+PUT http://localhost:3000/api/products/REPLACE_WITH_PRODUCT_ID
+Content-Type: application/json
+
+{
+  "name": "Gaming Laptop",
+  "price": 1000,
+  "stockQuantity": 8,
+  "category": "Electronics"
+}
+
+### Update product stock
+PATCH http://localhost:3000/api/products/REPLACE_WITH_PRODUCT_ID
+Content-Type: application/json
+
+{
+  "stockQuantity": 15
+}
+
+### Delete product
+DELETE http://localhost:3000/api/products/REPLACE_WITH_PRODUCT_ID
+
+### Get all customers
+GET http://localhost:3000/api/customers
+
+### Add a customer
+POST http://localhost:3000/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Alex",
+  "lastName": "Morgan",
+  "email": "alex.morgan@example.com",
+  "phone": "+1-555-0100",
+  "address": "10 Main Street"
+}
+
+### Get customer by ID
+GET http://localhost:3000/api/customers/REPLACE_WITH_CUSTOMER_ID
+
+### Update customer
+PATCH http://localhost:3000/api/customers/REPLACE_WITH_CUSTOMER_ID
+Content-Type: application/json
+
+{
+  "phone": "+1-555-0101"
+}
+
+### Delete customer
+DELETE http://localhost:3000/api/customers/REPLACE_WITH_CUSTOMER_ID
+
+### Get all employees
+GET http://localhost:3000/api/employees
+
+### Add an employee
+POST http://localhost:3000/api/employees
+Content-Type: application/json
+
+{
+  "firstName": "Jordan",
+  "lastName": "Lee",
+  "email": "jordan.lee@example.com",
+  "position": "Store manager",
+  "role": "Manager"
+}
+
+### Get employee by ID
+GET http://localhost:3000/api/employees/REPLACE_WITH_EMPLOYEE_ID
+
+### Update employee
+PATCH http://localhost:3000/api/employees/REPLACE_WITH_EMPLOYEE_ID
+Content-Type: application/json
+
+{
+  "position": "Senior store manager"
+}
+
+### Delete employee
+DELETE http://localhost:3000/api/employees/REPLACE_WITH_EMPLOYEE_ID
+
+### Get all orders
+GET http://localhost:3000/api/orders
+
+### Create an order
+# Replace customer and product IDs with IDs created in earlier requests.
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+  "customer": "REPLACE_WITH_CUSTOMER_ID",
+  "items": [
+    {
+      "product": "REPLACE_WITH_PRODUCT_ID",
+      "quantity": 2
+    }
+  ]
+}
+
+### Update order status
+PATCH http://localhost:3000/api/orders/REPLACE_WITH_ORDER_ID/status
+Content-Type: application/json
+
+{
+  "status": "Processing"
+}
+
+### Cancel an order
+PATCH http://localhost:3000/api/orders/REPLACE_WITH_ORDER_ID/status
+Content-Type: application/json
+
+{
+  "status": "Cancelled"
+}
+
+### Delete an order
+DELETE http://localhost:3000/api/orders/REPLACE_WITH_ORDER_ID

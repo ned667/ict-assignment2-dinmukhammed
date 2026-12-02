@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <h1>E-Commerce Management</h1>
+        <p>Manage your store operations in one place</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <nav class="navigation">
+        <button class="nav-btn active" data-section="products">Products</button>
+        <button class="nav-btn" data-section="customers">Customers</button>
+        <button class="nav-btn" data-section="employees">Employees</button>
+        <button class="nav-btn" data-section="orders">Orders</button>
+    </nav>
+
+    <!-- Products Section -->
+    <section id="products" class="section active">
+        <div class="section-header">
+            <h2>Products</h2>
+            <button class="primary-btn" onclick="showForm('product')">
+                + Add Product
+            </button>
+        </div>
+
+        <div id="product-form-container" class="form-container hidden">
+            <h3 id="product-form-title">Add Product</h3>
+
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+
+                <input type="text" id="product-name"
+                       placeholder="Product Name" required>
+
+                <input type="number" id="product-price"
+                       placeholder="Price" min="0.01" step="0.01" required>
+
+                <input type="number" id="product-stock"
+                       placeholder="Stock Quantity" min="0" required>
+
+                <select id="product-category" required>
+                    <option value="">Select Category</option>
+                    <option value="Book">Book</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Clothing">Clothing</option>
+                </select>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Product</button>
+                    <button type="button" class="secondary-btn"
+                            onclick="hideForm('product')">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="products-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Customers Section -->
+    <section id="customers" class="section">
+        <div class="section-header">
+            <h2>Customers</h2>
+            <button class="primary-btn" onclick="showForm('customer')">
+                + Add Customer
+            </button>
+        </div>
+
+        <div id="customer-form-container" class="form-container hidden">
+            <h3 id="customer-form-title">Add Customer</h3>
+
+            <form id="customer-form">
+                <input type="hidden" id="customer-id">
+
+                <input type="text" id="customer-firstName"
+                       placeholder="First Name" required>
+
+                <input type="text" id="customer-lastName"
+                       placeholder="Last Name" required>
+
+                <input type="email" id="customer-email"
+                       placeholder="Email" required>
+
+                <input type="text" id="customer-phone"
+                       placeholder="Phone" required>
+
+                <input type="text" id="customer-address"
+                       placeholder="Address" required>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Customer</button>
+                    <button type="button" class="secondary-btn"
+                            onclick="hideForm('customer')">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="customers-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Employees Section -->
+    <section id="employees" class="section">
+        <div class="section-header">
+            <h2>Employees</h2>
+            <button class="primary-btn" onclick="showForm('employee')">
+                + Add Employee
+            </button>
+        </div>
+
+        <div id="employee-form-container" class="form-container hidden">
+            <h3 id="employee-form-title">Add Employee</h3>
+
+            <form id="employee-form">
+                <input type="hidden" id="employee-id">
+
+                <input type="text" id="employee-firstName"
+                       placeholder="First Name" required>
+
+                <input type="text" id="employee-lastName"
+                       placeholder="Last Name" required>
+
+                <input type="email" id="employee-email"
+                       placeholder="Email" required>
+
+                <input type="text" id="employee-position"
+                       placeholder="Position" required>
+
+                <select id="employee-role" required>
+                    <option value="">Select Role</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Manager">Manager</option>
+                    <option value="Staff">Staff</option>
+                </select>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Employee</button>
+                    <button type="button" class="secondary-btn"
+                            onclick="hideForm('employee')">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Position</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="employees-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section id="orders" class="section">
+        <div class="section-header">
+            <h2>Orders</h2>
+            <button class="primary-btn" onclick="showForm('order')">
+                + Create Order
+            </button>
+        </div>
+
+        <div id="order-form-container" class="form-container hidden">
+            <h3>Create Order</h3>
+
+
+            <form id="order-form">
+                <label for="order-customer">Customer</label>
+                <select id="order-customer" required>
+                    <option value="">Select Customer</option>
+                </select>
+
+                <h4>Order Items</h4>
+
+                <div id="order-items">
+                    <div class="order-item">
+                        <select class="order-product" required>
+                            <option value="">Select Product</option>
+                        </select>
+
+                        <input type="number" class="order-quantity"
+                               min="1" value="1" required>
+
+                        <button type="button" class="secondary-btn remove-item"
+                                onclick="removeOrderItem(this)">Remove</button>
+                    </div>
+                </div>
+
+                <button type="button" class="secondary-btn"
+                        onclick="addOrderItem()">+ Add Another Product</button>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Create Order</button>
+                    <button type="button" class="secondary-btn"
+                            onclick="hideForm('order')">Cancel</button>
+                </div>
+            </form>
+
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Products</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="orders-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <div id="message" class="message hidden"></div>
+
+</main>
+
+<footer>
+    <p>E-Commerce Management System | ICT Assignment 2</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
